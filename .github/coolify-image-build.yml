@@ -1,7 +1,10 @@
 # Build config for the GHCR + Coolify workflow. No secrets in this file.
 node_version: "22"
 node_options: ""
-install_command: "yarn install"
+# Nixpacks 1.41 ships Node 22.11. yarn in CI then refuses eslint-visitor-keys@5
+# (pulled in by eslint-config-next), which declares engines node ^22.13.
+# That package is lint-only. Next 14 and sharp both run on 22.11.
+install_command: "yarn install --ignore-engines"
 build_command: "yarn build"
 start_command: "yarn start"
 port: "3000"
